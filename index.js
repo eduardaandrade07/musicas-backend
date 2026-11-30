@@ -15,11 +15,11 @@ const sql = mysql2.createPool({
     database: process.env.NOME_BANCO
 })
 
-app.get("/", (request, response) => { 
+app.get("/", (request, response) => {
     const comandoSelect = "SELECT * FROM musicas_eduardaandrade"
 
-    sql.query(comandoSelect, (error, data) => { 
-        if (error){
+    sql.query(comandoSelect, (error, data) => {
+        if (error) {
             console.log(error)
             return
         }
@@ -39,6 +39,21 @@ app.post("/cadastrar", (request, response) => {
         }
 
         response.status(201).json({ mensagem: "Música cadastrada com sucesso!" })
+    })
+})
+
+app.delete("/apagar/:id", (request, response) => {
+    const { id } = request.params
+
+    const comandoDelete = "DELETE FROM musicas_eduardaandrade WHERE id = ?"
+
+    sql.query(comandoDelete, [id], (error) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json({ mensagem: "Música apagada com sucesso!" })
     })
 })
 
